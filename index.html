@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<meta content="#2C2048" name="theme-color"/>
+<meta content="#FCFBFD" name="theme-color"/>
 <meta content="董瑶瑶（Yaoyao Dong），南京师范大学教育科学学院师资博士后，北京师范大学教育学博士。研究团队创造力、小学数学教育、STEM教育与教育评价。Academic homepage of Yaoyao Dong, Faculty-Track Postdoctoral Fellow at Nanjing Normal University." name="description"/>
 <meta content="website" property="og:type"/>
 <meta content="董瑶瑶 · Yaoyao Dong | Academic Homepage" property="og:title"/>
@@ -467,74 +467,183 @@ body{font-size:var(--reading-text);line-height:1.8}
 
 
 
-/* Academic violet palette: layered amethyst, aubergine, lavender, paper */
+
+/* === Editorial academic theme · paper first, violet as an accent === */
+:root{
+  --navy:#303047;--navy2:#514765;--blue:#6B507F;--blue2:#7D668E;
+  --softblue:#F5F1F8;--paper:#FFFFFF;--bg:#FCFBFD;--ink:#292C38;
+  --muted:#686979;--gold:#9A79B5;--line:#E8E5EC;--radius:14px;
+  --shadow:0 7px 24px rgba(40,36,55,.035);
+}
+html{background:#fff}
 body{background:var(--bg);color:var(--ink)}
-.header{background:rgba(253,251,255,.97);border-bottom-color:#EAE3F2;box-shadow:0 3px 18px rgba(51,33,79,.055)}
-.brand-mark{background:#35234F;color:#EEE0F7}
-.nav a{color:#655B76}
-.lang-switch{background:#F7F3FB;border-color:#E2D9EC}
-.lang-switch button{color:#665B7A}
-.hero{background:linear-gradient(117deg,#20162F 0%,#36244F 67%,#493163 100%)}
-.hero:after{background:#9A70C6;opacity:.11}
-.hero-kicker{color:#DDC2EF}
-.hero .roman{color:#DED4EB}
-.hero-current-role{color:#FCFAFF}
-.hero-education{color:#D8CFE6}
-.hero-advisors{color:#C6BADA!important}
-.hero-slogan::before{background:#C4A2DD}
-.hero-quote{border-left-color:#C5A7DF;background:rgba(239,228,250,.055)}
-.hero-quote p{color:#F4EEF9}
-.hero-quote footer{color:#E2C9F1}
-.hero-introduction-title{color:#DCC0EC!important}
-.hero-introduction .hero-bio{color:#E6DEF0!important}
-.hero-email>.l-zh,.hero-email>.l-en{color:#DDC4ED}
-.hero-email a,.hero-social a{color:#EEE3FA}
-.hero-email a:hover,.hero-email a:focus-visible{color:#FFFFFF}
-.action.primary{background:#E5D5F4;color:#291A3E;border-color:#E5D5F4}
-.action.minor{border-color:#9180A8}
-.action.minor:hover{background:rgba(230,209,247,.10)}
-.portrait-frame{border-color:rgba(229,211,244,.30)}
-.section.alt{background:#F6F2FA;border-color:#ECE5F3}
-.section-title{color:#332449}
-.eyebrow{color:#79599F}
-.section-fold-trigger,.news-card,.info-panel,.research-item,.method-card,.pub-list-card,.service-card,.policy-card,.partner-network-viz{border-color:#E8DFF1}
-.section-fold-trigger:hover{background:#F7F3FB;border-color:#CCBBDD}
-.section-fold[open]>.section-fold-trigger{background:#F2EBF9;border-color:#CCBBE0}
-.fold-symbol{background:#EDE3F6;color:#6A4B90}
-.section-fold[open] .fold-symbol{background:#E2D2F2}
-.research-cover{background:linear-gradient(128deg,#372450,#785AA1)}
-.research-cover.c2{background:linear-gradient(128deg,#483266,#967AB8)}
-.research-cover.c3{background:linear-gradient(128deg,#2E244E,#7262A3)}
-.research-cover.c4{background:linear-gradient(128deg,#59345D,#A477A3)}
-.chip{background:#F1EBF8;color:#674C8C}
-.pub-rank{background:#F4EFF9;border-color:#E3D8EF;color:#634985}
-.pub-rank.ssci,.pub-rank.quartile{background:#EDE3F7;border-color:#D9C6ED;color:#583B81}
-.pub-rank.cssci{color:#694A90}
-.pub-rank.reprint{background:#F8F1FA;border-color:#E8D8EA;color:#815C88}
-.filter[aria-pressed=true],.pub-filter[aria-pressed=true]{background:#50356F;border-color:#50356F;color:#FFFFFF}
-.textbook-spotlight{background:linear-gradient(110deg,#F3ECF9,#FFFFFF 78%);border-color:#E3D7F0;border-left-color:#BDA0DD}
-.pn-visual{background:linear-gradient(135deg,#2B1B42,#4B326B);color:#FAF6FD}
-.pn-core{border-color:#BBA1D6;border-left-color:#D2B8E7;background:rgba(245,233,252,.07)}
-.pn-core-kicker{color:#E4CBEF}
-.pn-node-academic{--pn-tone:#A891D0}
-.pn-node-textbook{--pn-tone:#C5A3D5}
-.pn-node-schools{--pn-tone:#9688C9}
-.pn-node-number{color:#634887}
-.pn-detail-symbol{background:#A891D0}
-.pn-detail-textbook .pn-detail-symbol{background:#C5A3D5}
-.pn-detail-schools .pn-detail-symbol{background:#9688C9}
-.fp-map-shell{background:radial-gradient(ellipse at 67% 15%,#563A77,#281B42 68%)}
-.fp-side-panel{background:linear-gradient(160deg,#44305F,#281B42)}
-.fp-color-europe{--fp-color:#D6A6DE;color:#D6A6DE}
-.fp-color-asia{--fp-color:#AC9DDD;color:#AC9DDD}
-.fp-color-oceania{--fp-color:#CEB9F2;color:#CEB9F2}
-.fp-color-america{--fp-color:#9388CF;color:#9388CF}
-.fp-map-place{stroke:#312246;fill:#FBF8FE}
-.contact-band{background:linear-gradient(125deg,#241735,#483168)}
-.contact-links a{border-color:#9783AF}
-.hero-social a:hover{color:#FFFFFF}
-::selection{background:#E5D0F1;color:#2C1D40}
-button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:#9D75C5}
+a{color:#684A82}
+a:hover{color:#50376B}
+.header{background:rgba(255,255,255,.98);border-bottom:1px solid #ECE9EF;box-shadow:0 2px 11px rgba(36,32,50,.025)}
+.brand{color:#302D3C}
+.brand-mark{background:#F1EDF5;color:#5C4375;border:1px solid #E5DBEC}
+.brand small{color:#888092}
+.nav a{color:#585563}
+.nav a:hover{color:#6A4B85}
+.lang-switch{background:#FAF9FB;border-color:#E8E4EB}
+.lang-switch button{color:#696070}
+.lang-switch button[aria-pressed=true]{background:#675080;color:#fff}
+
+/* Opening spread: white editorial canvas, no full bleed purple */
+.hero{background:linear-gradient(125deg,#FFFFFF 0%,#FFFFFF 62%,#FAF7FC 100%);color:#2B2C39;border-bottom:1px solid #ECE9F0}
+.hero:before,.hero:after{display:none}
+.hero-grid{align-items:start;grid-template-columns:minmax(0,1.5fr) minmax(270px,.72fr);gap:56px;padding:68px 0 70px}
+.hero-kicker{color:#7F638F;letter-spacing:.18em}
+.hero h1{color:#292A36;letter-spacing:-.045em}
+.hero .roman{color:#776B82}
+.hero-current-role{color:#30313D;font-weight:750}
+.hero-education{color:#686674}
+.hero-dot{color:#9778AB}
+.hero-slogan{color:#343040;letter-spacing:-.015em;margin-top:30px!important}
+.hero-slogan::before{background:#9877AB;width:39px;height:3px;margin-bottom:17px}
+.hero-quote{background:#F9F7FB;border-left:3px solid #B39AC3;border-radius:0 7px 7px 0;padding:20px 22px;max-width:720px}
+.hero-quote p{color:#414050;font-size:15px;line-height:1.95}
+.hero-quote footer{color:#745888}
+.hero-introduction{max-width:730px;margin:25px 0 17px!important;padding:0!important;background:transparent!important;border:0!important}
+.hero-introduction-title{color:#78648B!important;letter-spacing:.11em}
+.hero-introduction .hero-bio{color:#51515F!important;font-size:14px!important;line-height:1.93!important}
+.hero-identity{gap:9px;margin-top:24px}
+.hero-email{color:#5A5B65;margin-top:19px}
+.hero-email>.l-zh,.hero-email>.l-en{color:#776184}
+.hero-email a{color:#593E77;border-bottom:1px solid #C4B7CF}
+.hero-email a:hover,.hero-email a:focus-visible{color:#37244D;border-bottom-color:#795E96}
+.hero-social{margin-top:15px;gap:17px}
+.hero-social a{color:#6C5883}
+.hero-social a:hover{color:#463359}
+.action{border-radius:7px}
+.action.primary{background:#68507E;color:#fff;border-color:#68507E}
+.action.primary:hover{background:#503D66}
+.action.minor{color:#5A456D;border-color:#D4CBDE;background:#fff}
+.action.minor:hover{background:#F5F1F8}
+.portrait-frame{max-width:334px;transform:none;margin:14px auto 0;background:#fff;border:1px solid #E6E1E8;border-radius:14px;padding:9px;box-shadow:0 12px 40px rgba(42,32,57,.075)}
+.portrait-frame img{border-radius:9px}
+.portrait-bottom{color:#44414D;padding:15px 7px 11px}
+.portrait-bottom strong{color:#3C3546;font-size:15px}
+
+/* Reading surfaces: gentle contrast, light card borders, stronger typography */
+.numbers{background:#fff;border-bottom-color:#ECE9EF}
+.number strong{color:#524065}
+.number small,.numbers-note{color:#777480}
+.section.alt{background:#F9F8FB;border-color:#F0EDF2}
+.section-title{color:#30313E}
+.eyebrow{color:#826A95}
+.section-intro{color:#696979}
+.about-focus-heading{color:#59416E}
+.about-copy p,.research-inner p{color:#555969}
+.info-panel,.news-card,.research-item,.method-card,.pub-list-card,.service-card,.policy-card,
+.roles-panel,.network-card,.partner-network-viz{
+  background:#fff;border-color:#EAE7ED;box-shadow:0 5px 22px rgba(35,30,45,.035)
+}
+.section-fold-trigger{background:#fff;border-color:#EAE7ED;border-radius:12px;box-shadow:0 3px 16px rgba(35,30,45,.025)}
+.section-fold-trigger:hover{background:#FCFAFD;border-color:#D6CADF}
+.section-fold[open]>.section-fold-trigger{background:#F8F5FB;border-color:#D9CCE4}
+.fold-symbol{background:#F1ECF6;color:#6D537F}
+.section-fold[open] .fold-symbol{background:#EDE5F3}
+.academic-timeline .academic-step strong{color:#34313F}
+.academic-timeline .when,.academic-degree{color:#70558A}
+.about-restored .academic-step p{color:#6A6974}
+
+/* Research portfolio: subtle tinted banners rather than heavy purple blocks */
+.research-cover{background:linear-gradient(125deg,#F4F0F8,#E9E4F0);border-bottom:1px solid #E8E1ED}
+.research-cover.c2{background:linear-gradient(125deg,#F0F2F3,#E7EBEF)}
+.research-cover.c3{background:linear-gradient(125deg,#F3F0F6,#E8E6EE)}
+.research-cover.c4{background:linear-gradient(125deg,#F6F1F3,#EFE6EC)}
+.research-cover .index{color:#795E90}
+.research-cover .coverword{color:#4C435C}
+.research-cover svg{opacity:.30}
+.chip{background:#F4F1F7;color:#6C587F}
+.pub-rank{background:#F6F3F8;border-color:#EAE4EF;color:#674E7C}
+.pub-rank.ssci,.pub-rank.quartile{background:#F0EAF6;border-color:#E2D7ED;color:#62457F}
+.pub-rank.cssci{color:#66507D}
+.pub-rank.reprint{background:#F8F3F8;color:#7B617E;border-color:#ECE3EA}
+.filter[aria-pressed=true],.pub-filter[aria-pressed=true]{background:#66517A;border-color:#66517A;color:#fff}
+.textbook-spotlight{background:#FAF8FC;border-color:#E7DFED;border-left-color:#B19CC1}
+
+/* Collaboration diagram: pale editorial panel, still interactive */
+.pn-visual{background:#FAF9FC;color:#333440;border-bottom:1px solid #EAE7ED}
+.pn-topline{color:#6D6176}
+.pn-total{color:#766088}
+.pn-core{background:#F0EBF5;border:1px solid #DED3E8;border-left:4px solid #987AAD;box-shadow:none}
+.pn-core-kicker{color:#735888}
+.pn-core strong{color:#393245}
+.pn-core-caption{color:#716C79}
+.pn-connector,.pn-connector:after{background:#D4C9DC}
+.pn-node{box-shadow:0 3px 12px rgba(41,32,52,.045)}
+.pn-node:hover{box-shadow:0 7px 17px rgba(41,32,52,.075)}
+.pn-node-number{color:#6A5280}
+.pn-node-label{color:#35313F}
+.pn-node-desc{color:#756A7F}
+.pn-node-action{color:#755C89}
+.pn-visual-bottom{color:#77727F}
+.pn-details-list{background:#FDFCFE}
+.pn-detail{border-color:#EAE6ED}
+.pn-partner{background:#FAF9FB;border-color:#EAE6ED}
+
+/* Academic map: almost-white map, purple pins only */
+.fp-dashboard{background:#F8F7FA}
+.fp-map-shell{background:linear-gradient(140deg,#FBFAFD,#F3F0F7);border-right:1px solid #E8E2EB}
+.fp-map-eyebrow{color:#61516C}
+.fp-map-mode{color:#7C7187}
+.fp-map-dot{background:#9275AB;box-shadow:0 0 0 5px rgba(146,117,171,.12)}
+.fp-map-grid{stroke:#A9A0B1;opacity:.22}
+.fp-land{opacity:.88;stroke:#C0B9CB;stroke-width:.85}
+.fp-map-place{stroke:#F7F5FA;stroke-width:4px;fill:#514961}
+.fp-map-footer{color:#716B78}
+.fp-map-footer-mark{color:#898090}
+.fp-pin-core{stroke:#fff;stroke-width:2}
+.fp-pin-count{fill:#3B3050}
+.fp-color-europe{--fp-color:#886DA0;color:#886DA0}
+.fp-color-asia{--fp-color:#927EAA;color:#927EAA}
+.fp-color-oceania{--fp-color:#A38AB5;color:#A38AB5}
+.fp-color-america{--fp-color:#7A79A0;color:#7A79A0}
+.fp-side-panel{background:#F8F7FA;color:#373341;border-left:1px solid #E7E2EB}
+.fp-side-kicker,.fp-distribution-title{color:#6F6179}
+.fp-metric strong{color:#473B54}
+.fp-metric div{color:#686470}
+.fp-side-divider{border-top-color:#E3DEE7}
+.fp-bar-row{color:#5E5867}
+.fp-bar-row b{color:#433A4F}
+.fp-track{background:#E9E5EF}
+.fp-region-card{background:#fff;border-color:#EAE7ED}
+.fp-filter{background:#fff;color:#675572;border-color:#E4DDE9}
+.fp-filter.is-active,.fp-filter:hover{background:#715A85;border-color:#715A85;color:#fff}
+
+/* Contact: a paper panel with a slim violet rule, not a purple billboard */
+.contact-band{background:#F7F5F9;color:#34303D;border:1px solid #E9E3ED;border-left:4px solid #9C80AE;border-radius:13px;box-shadow:none}
+.contact-band h2{color:#34303D}
+.contact-band p{color:#696372}
+.contact-band .eyebrow{color:#79618B!important}
+.contact-links a{color:#654D7E;border-color:#D9CCDF;background:#fff}
+.contact-links a:hover{background:#F0EAF5}
+.footer{color:#8A8790}
+.footer a{color:#756087}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:#9874AF}
+::selection{background:#E9E0F1;color:#31283B}
+
+@media(max-width:960px){.hero-grid{gap:30px}}
+@media(max-width:780px){
+ .hero-grid{grid-template-columns:1fr;gap:23px;padding:43px 0 54px}
+ .portrait-frame{margin:6px auto 0;max-width:300px}
+ .hero-identity{margin-top:20px}
+ .fp-map-shell{border-right:0;border-bottom:1px solid #E8E2EB}
+ .fp-side-panel{border-left:0;border-top:0}
+}
+@media(max-width:520px){
+ .hero h1{font-size:47px}
+ .hero .roman{font-size:27px}
+ .hero-current-role{font-size:16px}
+ .hero-education{font-size:13px}
+ .hero-quote{padding:17px}
+ .hero-quote p{font-size:14px;line-height:1.9}
+ .hero-introduction .hero-bio{font-size:14px!important}
+ .hero-email{font-size:13px}
+ .contact-band{padding:28px 23px}
+}
 </style>
 <meta content="portrait.webp" property="og:image"/></head>
 <body data-lang="zh"><a class="sr-only" href="#about" id="skip-to-content">Skip to main content / 跳转正文</a>
@@ -654,7 +763,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:#9D75C5
 <div class="fp-map-shell">
 <div class="fp-map-top"><span class="fp-map-eyebrow"><span class="fp-map-dot"></span><span class="l-zh">国际交流足迹地图</span><span class="l-en">ACADEMIC FOOTPRINT MAP</span></span><span class="fp-map-mode"><span class="l-zh">9 个国家</span><span class="l-en">9 countries</span></span></div>
 <svg class="fp-map" viewBox="0 0 940 380" role="img" aria-label="世界地图，标示欧洲、加拿大、卡塔尔、新加坡和澳大利亚的学术交流地点" preserveAspectRatio="xMidYMid meet">
-<defs><linearGradient id="fp-land" x1="0" y1="0" x2=".75" y2="1"><stop offset="0%" stop-color="#668ba8"/><stop offset="100%" stop-color="#3f6485"/></linearGradient></defs>
+<defs><linearGradient id="fp-land" x1="0" y1="0" x2=".75" y2="1"><stop offset="0%" stop-color="#DAD5E2"/><stop offset="100%" stop-color="#BDB5CB"/></linearGradient></defs>
 <g class="fp-map-grid"><line x1="0" y1="45" x2="940" y2="45"/><line x1="0" y1="95" x2="940" y2="95"/><line x1="0" y1="145" x2="940" y2="145"/><line x1="0" y1="195" x2="940" y2="195"/><line x1="0" y1="245" x2="940" y2="245"/><line x1="0" y1="295" x2="940" y2="295"/><line x1="0" y1="345" x2="940" y2="345"/><line x1="80" y1="0" x2="80" y2="380"/><line x1="160" y1="0" x2="160" y2="380"/><line x1="240" y1="0" x2="240" y2="380"/><line x1="320" y1="0" x2="320" y2="380"/><line x1="400" y1="0" x2="400" y2="380"/><line x1="480" y1="0" x2="480" y2="380"/><line x1="560" y1="0" x2="560" y2="380"/><line x1="640" y1="0" x2="640" y2="380"/><line x1="720" y1="0" x2="720" y2="380"/><line x1="800" y1="0" x2="800" y2="380"/><line x1="880" y1="0" x2="880" y2="380"/></g>
 <path class="fp-land" d="M265,204L259,207L242,191L200,177L170,140L184,164L177,159L145,117L144,95L150,98L149,93L120,68L86,60L74,65L77,59L56,74L40,78L60,66L38,61L50,50L31,47L48,46L35,40L61,32L219,43L224,38L218,32L225,31L242,43L247,36L258,39L224,60L229,71L255,76L261,87L262,77L270,72L266,57L277,56L293,68L301,62L324,81L313,90L297,90L284,99L300,92L302,100L305,102L309,101L312,98L314,101L299,108L302,103L295,104L272,125L271,120L272,130L258,141L260,158L244,144L216,152L220,175L243,168L238,183L252,185L255,202L269,203L283,193L283,202L287,194L308,198L307,200L321,211L336,215L343,230L378,242L363,287L346,295L330,321L317,320L322,328L300,339L304,343L294,351L298,358L289,366L292,370L289,370L285,372L285,374L274,370L272,354L280,343L276,345L287,281L258,244L259,230L269,216L265,204Z M444,212L427,194L426,167L455,129L495,125L497,135L520,144L526,137L558,142L564,127L542,127L538,119L558,112L579,113L566,103L572,98L558,106L550,100L542,111L545,115L529,117L533,124L529,127L521,113L504,102L503,106L518,117L512,123L493,106L478,109L464,127L447,126L445,109L466,107L458,94L491,81L492,71L498,69L499,79L521,78L526,70L533,71L531,65L546,63L526,61L526,54L536,49L532,46L517,55L519,63L511,74L504,76L497,64L485,67L483,57L520,36L544,32L577,42L557,45L567,52L585,46L583,39L591,45L628,36L649,41L644,33L653,27L660,29L659,46L666,42L661,32L665,28L683,31L680,26L742,14L768,20L756,24L802,26L813,33L837,28L940,38L940,49L933,50L938,57L897,63L893,77L879,87L877,72L899,56L879,59L875,65L841,66L823,77L839,84L831,100L803,118L807,131L800,133L797,119L786,121L788,115L778,120L789,125L781,131L788,150L773,165L746,173L755,190L745,203L731,190L729,202L742,223L727,206L724,181L716,183L709,165L680,183L672,205L660,169L654,170L643,157L620,157L618,153L605,151L601,144L595,145L605,161L617,155L626,166L614,180L584,192L561,146L559,151L555,145L582,195L603,198L572,240L575,271L561,281L563,293L537,320L518,320L510,301L500,272L505,250L493,230L492,214L444,212Z M813,313L770,320L767,288L786,281L798,266L808,268L816,257L826,259L824,268L836,275L842,256L871,304L862,329L852,334L837,331L831,321L827,323L830,317L825,322L813,313Z"/>
 <g class="fp-map-pins"><g class="fp-pin fp-color-america" data-region="america" transform="translate(174 81)" tabindex="0" aria-label="埃德蒙顿"><title>埃德蒙顿 / Edmonton</title><circle class="fp-pin-ring" r="18"/><circle class="fp-pin-core" r="12"/><text class="fp-pin-count" dy=".34em">1</text></g><text class="fp-map-place fp-place-america" data-region="america" x="149" y="116">Edmonton</text>
