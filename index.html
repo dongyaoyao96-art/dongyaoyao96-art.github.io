@@ -1001,6 +1001,106 @@ a:hover{color:#4b2e6b}
   .journal-main-column .academic-timeline .academic-step strong{font-size:14px}
   .journal-main-column .academic-timeline .academic-degree{margin:2px 0}
 }
+
+/* Balanced academic opening: full-width heading, two editorial content columns */
+.journal-main-column .hero-content-columns{
+  display:grid;
+  grid-template-columns:minmax(0,1.23fr) minmax(285px,.85fr);
+  gap:clamp(24px,3.2vw,42px);
+  margin:18px 0 3px;
+  align-items:start;
+}
+.journal-main-column .hero-content-primary,
+.journal-main-column .hero-content-secondary{min-width:0}
+.journal-main-column .hero-content-primary{display:flex;flex-direction:column;align-items:flex-start}
+.journal-main-column .hero-introduction{width:100%!important}
+.journal-main-column .hero-introduction .hero-bio{
+  max-width:none!important;
+  width:100%;
+  font-size:15px!important;
+  line-height:1.91!important;
+}
+.journal-main-column .hero-content-primary .hero-actions{
+  margin:22px 0 0;
+  gap:10px;
+}
+.journal-main-column .hero-side-card{
+  border:1px solid #e5dfd9;
+  border-left:3px solid #7b4fa3;
+  border-radius:10px;
+  padding:19px 21px 13px;
+  background:rgba(255,255,255,.92);
+  box-shadow:0 3px 15px rgba(50,35,55,.035);
+}
+.journal-main-column .hero-side-kicker{
+  font-weight:800;
+  letter-spacing:.11em;
+  font-size:12px;
+  color:#56356f;
+  margin:0 0 13px;
+}
+.journal-main-column .hero-highlight-item{
+  border-top:1px solid #ece6e1;
+  padding:10px 0 12px;
+}
+.journal-main-column .hero-highlight-item:first-of-type{border-top:0}
+.journal-main-column .hero-highlight-label{
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:.04em;
+  color:#80638e;
+  margin-bottom:4px;
+}
+.journal-main-column .hero-highlight-item p{
+  font-size:13px;
+  line-height:1.72;
+  color:#3b3945;
+  margin:0;
+  overflow-wrap:break-word;
+}
+.journal-main-column .hero-highlight-item strong{
+  font-size:15px;
+  color:#4b2e6b;
+}
+.journal-main-column .hero-content-secondary .hero-quote{
+  margin:21px 0 0;
+  padding:4px 0 5px 16px;
+  border-left-color:#cab7dc;
+  max-width:none;
+  background:transparent!important;
+}
+.journal-main-column .hero-content-secondary .hero-quote p{
+  font-size:14px;
+  line-height:1.88;
+  color:#66516e!important;
+}
+.journal-main-column .hero-content-secondary .hero-quote footer{
+  font-size:12px;
+  margin-top:8px;
+}
+@media(max-width:1230px){
+ .journal-main-column .hero-content-columns{
+  grid-template-columns:minmax(0,1fr);
+  gap:20px;
+ }
+ .journal-main-column .hero-content-secondary{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,.9fr);
+  align-items:start;
+  gap:20px;
+ }
+ .journal-main-column .hero-content-secondary .hero-quote{margin:0}
+}
+@media(max-width:930px){
+ .journal-main-column .hero-content-secondary{grid-template-columns:minmax(0,1fr)}
+ .journal-main-column .hero-content-secondary .hero-quote{margin:2px 0 0}
+}
+@media(max-width:540px){
+ .journal-main-column .hero-content-columns{gap:17px;margin-top:16px}
+ .journal-main-column .hero-introduction .hero-bio{font-size:15px!important;line-height:1.83!important}
+ .journal-main-column .hero-side-card{padding:16px 16px 8px}
+ .journal-main-column .hero-content-secondary .hero-quote p{font-size:14px;line-height:1.9}
+}
 </style>
 <meta content="portrait.webp" property="og:image"/></head>
 <body data-lang="zh"><canvas id="academic-network-canvas" class="academic-network-canvas" aria-hidden="true"></canvas><a class="sr-only" href="#about" id="skip-to-content">Skip to main content / 跳转正文</a>
@@ -1042,13 +1142,34 @@ a:hover{color:#4b2e6b}
 <span><span class="l-zh">STEM与跨学科</span><span class="l-en">STEM &amp; Interdisciplinary</span></span>
 <span><span class="l-zh">教育评价</span><span class="l-en">Educational Assessment</span></span>
 </div>
+<div class="hero-content-columns">
+<div class="hero-content-primary">
 <div class="hero-introduction"><div class="hero-introduction-title"><span class="l-zh">个人简介</span><span class="l-en">ACADEMIC BIOGRAPHY</span></div><p class="hero-bio"><span class="l-zh">董瑶瑶，南京师范大学教育科学学院师资博士后，北京师范大学教育学博士，都柏林城市大学心理学联合培养博士。现为联合国教科文组织儿童青少年技术与工程教育教席成员，国家教材建设重点研究基地（中小学通用技术）成员，北师大版小学数学教材编写成员兼教师用书分册副主编，第5届国际可能性研究会议本地组织委员会成员，都柏林城市大学可能性研究中心核心成员。曾获2024—2026年全国高被引学者Top 5%。</span><span class="l-en">Yaoyao Dong is a faculty-track postdoctoral fellow at the School of Education Science, Nanjing Normal University. She holds a PhD in Education from Beijing Normal University and undertook joint doctoral training in psychology at Dublin City University. She is a member of the UNESCO Chair on Technology and Engineering Education for Children and Youth and the National Research Institute for Teaching Materials (General Technology for Primary and Secondary Schools); a contributing author of the BNU primary mathematics textbooks and deputy editor of a teacher’s guide; a former local organizing committee member of the 5th International Possibility Studies Conference; and a core member of the Centre for Possibility Studies at Dublin City University. She was selected among CNKI's National Highly Cited Scholars (Top 5%) in 2024, 2025 and 2026.</span></p></div>
 <div class="hero-actions"><a class="action primary" href="#research"><span class="l-zh">探索我的研究</span><span class="l-en">Explore Research</span> ↗</a><a class="action minor" href="#publications"><span class="l-zh">代表性论文</span><span class="l-en">Selected Papers</span> ↗</a></div>
+</div>
+<div class="hero-content-secondary">
+<aside class="hero-side-card" aria-label="Academic highlights">
+<div class="hero-side-kicker"><span class="l-zh">学术概览</span><span class="l-en">ACADEMIC HIGHLIGHTS</span></div>
+<div class="hero-highlight-item">
+<div class="hero-highlight-label"><span class="l-zh">研究平台</span><span class="l-en">Research Affiliation</span></div>
+<p><span class="l-zh">联合国教科文组织儿童青少年技术与工程教育教席成员</span><span class="l-en">Member, UNESCO Chair on Technology and Engineering Education for Children and Youth</span></p>
+</div>
+<div class="hero-highlight-item">
+<div class="hero-highlight-label"><span class="l-zh">教材编写</span><span class="l-en">Curriculum Development</span></div>
+<p><span class="l-zh">北师大版小学数学教材编写成员、教师用书分册副主编</span><span class="l-en">BNU Primary Mathematics Textbook Author and Deputy Editor of a Teacher’s Guide</span></p>
+</div>
+<div class="hero-highlight-item">
+<div class="hero-highlight-label"><span class="l-zh">学术荣誉</span><span class="l-en">Academic Recognition</span></div>
+<p><strong>Top 5%</strong> <span class="l-zh">中国知网全国高被引学者 · 2024—2026</span><span class="l-en">CNKI National Highly Cited Scholar · 2024–2026</span></p>
+</div>
+</aside>
 <blockquote class="hero-quote">
 <p class="l-zh">有人说，生命的尊贵，在人海里。而我想说，数学创造的尊贵，在每个孩子的身上。如果仔细去看每一张面孔，就会注意到每一个有尊严的孩子，用看似稚嫩的话语，生机勃勃地创造着属于他们的数学意义。</p>
 <p class="l-en">Some say the dignity of life is found among the many. I would say that the dignity of mathematical creativity resides in every child. If we look closely at each face, we will notice every child, with their own dignity, using seemingly simple words to create mathematical meanings of their own with vibrant energy.</p>
 <footer><span class="l-zh">——董瑶瑶</span><span class="l-en">— Yaoyao Dong</span></footer>
 </blockquote>
+</div>
+</div>
 </div></div></section>
 <div class="numbers"><div class="container"><div class="numbers-grid"><div class="number"><strong>27</strong><small><span class="l-zh">篇发表或录用成果*</span><span class="l-en">published or accepted works*</span></small></div><div class="number"><strong>15</strong><small><span class="l-zh">篇第一作者成果*</span><span class="l-en">first-author works*</span></small></div><div class="number"><strong>4</strong><small><span class="l-zh">篇人大复印报刊全文转载*</span><span class="l-en">articles reprinted in full*</span></small></div><div class="number"><strong>Top 5%</strong><small><span class="l-zh">中国知网全国高被引学者（2024/2025/2026）</span><span class="l-en">CNKI National Highly Cited Scholar (2024/2025/2026)</span></small></div></div></div></div>
 <section class="section" id="about"><div class="container"><div class="eyebrow">01 / About</div><h2 class="section-title"><span class="l-zh">关于我</span><span class="l-en">About Me</span></h2>
