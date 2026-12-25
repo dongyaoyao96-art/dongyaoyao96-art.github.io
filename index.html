@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<meta content="#FCFBFD" name="theme-color"/>
+<meta content="#faf8f4" name="theme-color"/>
 <meta content="董瑶瑶（Yaoyao Dong），南京师范大学教育科学学院师资博士后，北京师范大学教育学博士。研究团队创造力、小学数学教育、STEM教育与教育评价。Academic homepage of Yaoyao Dong, Faculty-Track Postdoctoral Fellow at Nanjing Normal University." name="description"/>
 <meta content="website" property="og:type"/>
 <meta content="董瑶瑶 · Yaoyao Dong | Academic Homepage" property="og:title"/>
@@ -685,6 +685,182 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:#9874AF
 .academic-back-top:focus-visible{opacity:1;pointer-events:auto;outline:3px solid #CBB5D9;outline-offset:3px}
 @media(max-width:780px){.numbers .number:nth-child(2){border-right:0}.research-grid.research-single{grid-template-columns:minmax(0,1fr)}.academic-back-top{right:14px;bottom:16px;width:41px;height:41px}.nav a.is-current:after{bottom:-5px}}
 @media(prefers-reduced-motion:reduce){#reading-progress-fill,.academic-back-top,.research-item,.research-filter{transition:none!important}}
+
+/* ==========================================================================
+   Modern academic journal-inspired layout, authored for Yaoyao Dong.
+   Warm ivory paper, Nanjing violet, sticky identity rail and readable content.
+   ========================================================================== */
+:root{
+ --navy:#4b2e6b;--navy2:#66458a;--blue:#7b4fa3;--blue2:#9568bb;
+ --softblue:#f5f0f9;--bg:#faf8f4;--paper:#fff;--ink:#1d2330;
+ --muted:#757c89;--line:#e8e3da;--gold:#7b4fa3;
+ --shadow:0 1px 3px rgba(40,32,18,.055);
+ --serif:'Noto Serif SC','Source Han Serif SC','Songti SC',Georgia,serif;
+ --sans:Inter,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+}
+body{background:var(--bg);color:var(--ink);font-size:15px;line-height:1.79;-webkit-font-smoothing:antialiased}
+::selection{background:#e9dbf4;color:#3e2d55}
+a{color:#62437f}
+a:hover{color:#4b2e6b}
+.header{background:rgba(250,248,244,.96);backdrop-filter:saturate(1.5) blur(12px);box-shadow:none;border-bottom:1px solid #e8e3da}
+.header-row{min-height:62px;max-width:1400px;justify-content:center;gap:15px}
+.header .brand{display:none}
+.header .nav{gap:4px;justify-content:center;flex-wrap:nowrap;margin:auto}
+.header .nav a{color:#4c4b55;font-weight:600;font-size:13px;padding:7px 10px;border-radius:30px;transition:background .16s,color .16s}
+.header .nav a:hover{background:#f0e9f7;color:var(--navy);text-decoration:none}
+.header .nav a.is-current{color:#4b2e6b;background:#f0e9f7}
+.header .nav a.is-current:after{display:none}
+.header .lang-switch{position:absolute;right:24px;border:1px solid #e5e0e9;background:#fff}
+.header .lang-switch button{color:#695879}
+.header .lang-switch button[aria-pressed=true]{background:#4b2e6b;color:#fff}
+#reading-progress-fill{background:#79569b}
+.journal-layout{display:grid;grid-template-columns:265px minmax(0,1fr);max-width:1440px;min-height:100vh;margin:0 auto;align-items:start}
+.journal-sidebar{position:sticky;top:66px;max-height:calc(100vh - 68px);min-width:0;overflow-y:auto;scrollbar-width:thin;padding:36px 20px 30px 25px;display:flex;flex-direction:column;gap:19px}
+.journal-sidebar-top{display:flex;flex-direction:column;gap:14px;min-width:0}
+.journal-photo-trigger{border:0;background:transparent;display:block;padding:0;position:relative;width:max-content;max-width:100%;cursor:zoom-in}
+.journal-avatar{width:168px;height:168px;border-radius:50%;object-fit:cover;object-position:50% 27%;display:block;border:3px solid #fff;box-shadow:0 0 0 1px #d9d2cb,0 7px 21px rgba(38,27,51,.10);background:#e8e3ec}
+.journal-photo-hint{position:absolute;bottom:4px;right:0;opacity:0;background:rgba(75,46,107,.93);border-radius:20px;padding:3px 8px;color:#fff;font-size:10px;transition:opacity .2s}
+.journal-photo-trigger:hover .journal-photo-hint,.journal-photo-trigger:focus-visible .journal-photo-hint{opacity:1}
+.journal-sidebar-identity{min-width:0}
+.journal-sidebar-name{font:700 29px/1.35 var(--serif);margin:0;color:#4b2e6b;letter-spacing:.02em}
+.journal-sidebar-roman{font-family:Georgia,var(--serif);color:#73687e;font-size:15px;margin:4px 0 9px}
+.journal-sidebar-role{font-size:14px;font-weight:700;color:#353241;line-height:1.55;margin:0 0 3px}
+.journal-sidebar-org{font-size:13px;color:#74717e;line-height:1.6;margin:0}
+.journal-sidebar-credentials{border-top:1px solid #e7e1da;padding-top:16px;color:#5f5868;font-size:12px;line-height:1.88}
+.journal-sidebar-links{border-top:1px solid #e7e1da;padding-top:13px;display:flex;flex-direction:column;gap:1px}
+.journal-sidebar-links a{color:#4d4b58;font-size:12px;line-height:1.6;display:flex;align-items:flex-start;gap:8px;padding:6px 5px;border-radius:6px;text-decoration:none;overflow-wrap:anywhere}
+.journal-sidebar-links a:hover{background:#f1ebf7;color:#4b2e6b}
+.journal-link-icon{flex:none;font-size:16px;line-height:1.1;color:#765294;width:17px;text-align:center;padding-top:2px}
+.journal-sidebar-micro{font-size:11px;color:#877c8e;letter-spacing:.01em;padding-top:3px}
+.journal-main-column{min-width:0;max-width:100%;padding:0 48px 0 34px}
+.journal-main-column .container{width:100%;max-width:none;margin:0}
+.journal-main-column main{min-width:0}
+/* Intro copy in place of the original large cover photo / corporate hero */
+.journal-main-column .hero{background:transparent!important;border:none!important;overflow:visible;color:#1d2330}
+.journal-main-column .hero:before,.journal-main-column .hero:after{display:none!important}
+.journal-main-column .hero-grid{display:block;padding:51px 0 13px;gap:0}
+.journal-hero-body{max-width:100%}
+.journal-main-column .hero-kicker{font-size:12px;font-weight:700;color:#7b4fa3;letter-spacing:.13em;margin:0 0 7px}
+.journal-main-column .hero-slogan{font-family:var(--serif);color:#4b2e6b;font-size:clamp(26px,2.75vw,36px);line-height:1.44;font-weight:700;letter-spacing:0;margin:0 0 16px!important}
+.journal-main-column .hero-slogan:before{display:none}
+.journal-interests{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 19px}
+.journal-interests>span{font-size:12px;line-height:1.55;color:#563871;background:#f1eaf6;border:1px solid #e3d7ed;border-radius:26px;padding:5px 12px;font-weight:550}
+.journal-main-column .hero-introduction{margin:0!important;max-width:none;background:transparent!important;padding:0!important}
+.journal-main-column .hero-introduction-title{font-size:11px;color:#8c7b94!important;letter-spacing:.11em;margin:5px 0 7px}
+.journal-main-column .hero-introduction .hero-bio{font-family:var(--sans);color:#424753!important;font-size:14px!important;line-height:2!important;font-weight:400!important}
+.journal-main-column .hero-actions{margin:19px 0 0}
+.journal-main-column .action{color:#4b2e6b;background:#fff;border:1px solid #d9d1df;font-size:12px;padding:8px 15px;border-radius:7px}
+.journal-main-column .action.primary{background:#4b2e6b;color:#fff;border-color:#4b2e6b}
+.journal-main-column .action:hover{box-shadow:0 4px 12px rgba(70,48,90,.10)}
+.journal-main-column .hero-quote{max-width:none;margin:23px 0 0;padding:10px 0 11px 17px;background:transparent!important;border-left:3px solid #d5c5e2;border-radius:0}
+.journal-main-column .hero-quote p{font-family:var(--serif);color:#6b536e!important;font-size:14px;line-height:2.0;letter-spacing:.02em}
+.journal-main-column .hero-quote footer{color:#85679c;font-size:12px;margin-top:4px}
+.journal-main-column .numbers{background:transparent;border:0;margin:17px 0 12px}
+.journal-main-column .numbers-grid{background:#fff;border:1px solid #e8e3da;border-radius:13px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;overflow:hidden;box-shadow:0 1px 3px rgba(40,32,18,.05)}
+.journal-main-column .number{padding:20px 12px;min-width:0;text-align:center;border-right:1px solid #e8e3da!important}
+.journal-main-column .number:last-child{border-right:0!important}
+.journal-main-column .number strong{color:#4b2e6b;font:700 clamp(24px,2.35vw,33px)/1.2 var(--sans)}
+.journal-main-column .number small{font-size:11px;color:#787783;margin-top:7px;line-height:1.52}
+.journal-main-column .section{padding:38px 0 8px;background:transparent}
+.journal-main-column .section.alt{border:0;background:transparent}
+.journal-main-column .section.foldable-section{padding:21px 0 6px}
+.journal-main-column .section>.container>.eyebrow{font-size:10px;color:#9b839e;font-weight:700;letter-spacing:.16em;margin:0 0 6px}
+.journal-main-column .section-title{font-family:var(--serif);font-weight:700;color:#4b2e6b;letter-spacing:0;font-size:clamp(22px,2.25vw,28px);line-height:1.4}
+.journal-main-column section:not(.foldable-section) .section-title{position:relative;border-bottom:1px solid #e8e3da;padding-bottom:12px;margin:3px 0 22px}
+.journal-main-column section:not(.foldable-section) .section-title:after{content:"";position:absolute;bottom:-1px;left:0;width:52px;height:3px;background:#7b4fa3}
+.journal-main-column .section-intro{color:#5f6270;font-size:13px;margin-bottom:23px}
+.journal-main-column .about-copy p{font-size:14px;line-height:1.93;color:#424854}
+.journal-main-column .about-focus-heading{color:#5f4575;font-size:16px}
+.journal-main-column .about-grid.about-restored{grid-template-columns:minmax(0,1.25fr) minmax(230px,.85fr);gap:25px}
+.journal-main-column .info-panel{border:1px solid #e8e3da;border-radius:12px;padding:18px 20px;box-shadow:none}
+.journal-main-column .academic-timeline .academic-step strong{font-size:13px}
+.journal-main-column .academic-degree{font-size:12px}
+.journal-main-column .academic-timeline .when{font-size:11px}
+.journal-main-column .academic-timeline .academic-step{grid-template-columns:68px minmax(0,1fr);gap:10px;padding:12px 0}
+.journal-main-column .about-restored .academic-step p{font-size:11px}
+.journal-main-column .section-fold-trigger{border:0;border-bottom:1px solid #e8e3da;background:transparent!important;border-radius:0;padding:14px 0 16px;box-shadow:none;min-height:0}
+.journal-main-column .section-fold-trigger:hover{border-bottom-color:#c7b4d6}
+.journal-main-column .section-fold[open]>.section-fold-trigger{border-left:0;padding-left:0;border-bottom:1px solid #ceb6df}
+.journal-main-column .section-fold-trigger .section-title{font-size:24px}
+.journal-main-column .section-fold-toggle{color:#76637d}
+.journal-main-column .fold-symbol{background:#f0eaf6;color:#795c96;border-radius:8px}
+.journal-main-column .section-fold-body{padding-top:20px}
+.journal-main-column .research-cover{height:105px}
+.journal-main-column .research-item{border-color:#e8e3da;border-radius:11px;box-shadow:none}
+.journal-main-column .research-item:hover{box-shadow:0 6px 16px rgba(41,30,55,.075)}
+.journal-main-column .research-cover{background:linear-gradient(110deg,#f0eafa,#e8ddef)}
+.journal-main-column .research-item:first-child .research-cover{background:linear-gradient(120deg,#4b2e6b,#6d5085)}
+.journal-main-column .research-cover.c2{background:#f1edf4}
+.journal-main-column .research-cover.c3{background:#eee8f5}
+.journal-main-column .research-cover.c4{background:#f3ebf3}
+.journal-main-column .research-inner{padding:18px 20px}
+.journal-main-column .research-inner h3{font-size:16px}
+.journal-main-column .chip{background:#f4f0f8;color:#6b5381}
+.journal-main-column .news-card,.journal-main-column .service-card{box-shadow:none;border-color:#e8e3da;border-radius:9px}
+.journal-main-column .pub-list-card{border-color:#e6e1db;box-shadow:none}
+.journal-main-column .partner-network-viz{border-color:#e8e3da;box-shadow:none}
+.journal-main-column .pn-visual{background:#f6f2fa;color:#3d2c52}
+.journal-main-column .pn-topline{color:#665873}
+.journal-main-column .pn-core{background:#4b2e6b;color:#fff}
+.journal-main-column .pn-core strong{color:#fff}
+.journal-main-column .fp-map-shell{background:linear-gradient(135deg,#f7f3fb,#eee8f4)}
+.journal-main-column .contact-band{background:#fff;border:1px solid #e8e3da;border-left:3px solid #7b4fa3;box-shadow:none}
+.journal-main-column .contact-band h2{color:#4b2e6b}
+.journal-main-column .footer{padding:24px 0}
+.journal-main-column>.footer .container{max-width:none}
+.academic-back-top{background:#4b2e6b}
+.journal-portrait-dialog{border:0;padding:18px;background:#fff;border-radius:13px;box-shadow:0 18px 65px rgba(15,9,24,.25);max-height:92vh;max-width:min(88vw,600px);overflow:visible}
+.journal-portrait-dialog::backdrop{background:rgba(20,15,25,.74)}
+.journal-portrait-dialog>img{display:block;max-height:80vh;max-width:100%;border-radius:8px;object-fit:contain}
+.journal-portrait-close{position:absolute;top:-14px;right:-14px;border:0;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;background:#4b2e6b;color:#fff;font-size:25px;cursor:pointer}
+@media(max-width:1160px){
+ .journal-layout{grid-template-columns:235px minmax(0,1fr)}
+ .journal-sidebar{padding:27px 16px 20px}
+ .journal-main-column{padding:0 29px 0 17px}
+ .header .nav a{padding:7px 7px;font-size:12px}
+ .header .lang-switch{right:12px}
+ .journal-main-column .about-grid.about-restored{gap:17px}
+}
+@media(max-width:870px){
+ .journal-layout{display:block;max-width:740px}
+ .journal-sidebar{position:relative;top:0;max-height:none;overflow:visible;padding:25px 22px 17px;gap:10px}
+ .journal-sidebar-top{flex-direction:row;gap:18px;align-items:center}
+ .journal-avatar{width:114px;height:114px;flex:none}
+ .journal-sidebar-name{font-size:24px}
+ .journal-sidebar-roman{margin:3px 0 5px;font-size:13px}
+ .journal-sidebar-role{font-size:13px}
+ .journal-sidebar-org{font-size:12px}
+ .journal-sidebar-credentials{font-size:12px;line-height:1.6;padding-top:9px}
+ .journal-sidebar-links{padding-top:8px;flex-direction:row;flex-wrap:wrap;gap:4px 12px}
+ .journal-sidebar-links a{font-size:12px}
+ .journal-sidebar-micro{display:none}
+ .journal-main-column{padding:0 22px}
+ .journal-main-column .hero-grid{padding:24px 0 12px}
+ .journal-main-column .about-grid.about-restored{grid-template-columns:minmax(0,1fr)}
+ .header-row{padding:0 11px;max-width:740px}
+ .header .nav{justify-content:flex-start;overflow-x:auto;flex:1;width:100%;scrollbar-width:none}
+ .header .nav::-webkit-scrollbar{display:none}
+ .header .lang-switch{position:static;flex:none;margin-left:8px}
+}
+@media(max-width:540px){
+ .header-row{min-height:59px;gap:4px}
+ .header .nav a{font-size:11px;padding:7px 8px}
+ .header .lang-switch button{font-size:11px;padding:6px}
+ .journal-sidebar{padding:22px 17px 12px}
+ .journal-avatar{width:104px;height:104px}
+ .journal-sidebar-top{gap:14px}
+ .journal-sidebar-name{font-size:22px}
+ .journal-main-column{padding:0 17px}
+ .journal-main-column .hero-slogan{font-size:25px}
+ .journal-main-column .hero-introduction .hero-bio{font-size:13px!important}
+ .journal-main-column .numbers-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .journal-main-column .number:nth-child(2){border-right:0!important}
+ .journal-main-column .number:nth-child(-n+2){border-bottom:1px solid #e8e3da}
+ .journal-main-column .section-title{font-size:23px}
+ .journal-main-column .section-fold-trigger .section-title{font-size:22px}
+ .journal-main-column .section{padding-top:32px}
+}
+
 </style>
 <meta content="portrait.webp" property="og:image"/></head>
 <body data-lang="zh"><a class="sr-only" href="#about" id="skip-to-content">Skip to main content / 跳转正文</a>
@@ -693,28 +869,47 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:#9874AF
 <nav aria-label="Main navigation" class="nav"><a href="#about"><span class="l-zh">关于</span><span class="l-en">About</span></a><a href="#research"><span class="l-zh">研究</span><span class="l-en">Research</span></a><a href="#publications"><span class="l-zh">成果</span><span class="l-en">Publications</span></a><a href="#projects"><span class="l-zh">课题</span><span class="l-en">Projects</span></a><a href="#books"><span class="l-zh">教材</span><span class="l-en">Books</span></a><a href="#partners"><span class="l-zh">合作</span><span class="l-en">Partners</span></a><a href="#talks"><span class="l-zh">学术交流</span><span class="l-en">Conferences</span></a><a href="#contact"><span class="l-zh">联系</span><span class="l-en">Contact</span></a></nav>
 <div aria-label="Language" class="lang-switch" role="group"><button aria-pressed="true" id="langZh" type="button">中文</button><button aria-pressed="false" id="langEn" type="button">EN</button></div>
 </div><div class="reading-progress" aria-hidden="true"><div id="reading-progress-fill"></div></div></header>
-<main id="top">
-<section class="hero"><div class="container hero-grid">
-<div>
-<div class="hero-kicker">Creativity · Mathematics · Education</div>
-<h1><span class="l-zh">董瑶瑶</span><span class="l-en">Yaoyao Dong</span><span class="roman"><span class="l-zh">Yaoyao Dong</span><span class="l-en">董瑶瑶</span></span></h1>
-<div class="hero-identity">
-  <div class="hero-current-role"><span class="l-zh">南京师范大学教育科学学院 · 师资博士后</span><span class="l-en">Faculty-Track Postdoctoral Fellow · Nanjing Normal University</span></div>
-  <div class="hero-education"><span class="l-zh">北京师范大学教育学博士 <span class="hero-dot" aria-hidden="true">·</span> 都柏林城市大学心理学联合培养博士</span><span class="l-en">PhD in Education, Beijing Normal University <span class="hero-dot" aria-hidden="true">·</span> Joint Doctoral Training in Psychology, Dublin City University</span></div>
+<div class="journal-layout">
+<aside class="journal-sidebar" aria-label="Academic profile">
+<div class="journal-sidebar-top">
+<button type="button" class="journal-photo-trigger" aria-label="放大个人照片 · Open portrait">
+<img class="journal-avatar" src="portrait.webp" alt="董瑶瑶 · Yaoyao Dong" width="190" height="190" loading="eager"/>
+<span class="journal-photo-hint" aria-hidden="true"><span class="l-zh">查看照片</span><span class="l-en">View photo</span></span>
+</button>
+<div class="journal-sidebar-identity">
+<h1 class="journal-sidebar-name"><span class="l-zh">董瑶瑶</span><span class="l-en">Yaoyao Dong</span></h1>
+<p class="journal-sidebar-roman"><span class="l-zh">Yaoyao Dong</span><span class="l-en">董瑶瑶</span></p>
+<p class="journal-sidebar-role"><span class="l-zh">师资博士后</span><span class="l-en">Faculty-Track Postdoctoral Fellow</span></p>
+<p class="journal-sidebar-org"><span class="l-zh">南京师范大学教育科学学院</span><span class="l-en">School of Education Science<br>Nanjing Normal University</span></p>
+</div></div>
+<div class="journal-sidebar-credentials"><span class="l-zh">北京师范大学教育学博士<br>都柏林城市大学联合培养博士</span><span class="l-en">PhD in Education, Beijing Normal University<br>Joint Doctoral Training, Dublin City University</span></div>
+<div class="journal-sidebar-links">
+<a href="mailto:202231630008@mail.bnu.edu.cn"><span class="journal-link-icon" aria-hidden="true">✉</span> 202231630008@mail.bnu.edu.cn</a>
+<a href="https://orcid.org/0009-0009-6569-5847" target="_blank" rel="noopener noreferrer"><span class="journal-link-icon" aria-hidden="true">◎</span> ORCID</a>
+<a href="https://www.researchgate.net/profile/Yaoyao-Dong" target="_blank" rel="noopener noreferrer"><span class="journal-link-icon" aria-hidden="true">↗</span> ResearchGate</a>
+<a href="https://www.dcu.ie/dcu-centre-possibility-studies/news/2025/dec/interview-visiting-phd-student-and-centre-member-yao" target="_blank" rel="noopener noreferrer"><span class="journal-link-icon" aria-hidden="true">↗</span> DCU Interview</a>
 </div>
-<p class="hero-slogan"><span class="l-zh">读懂儿童如何一起创造</span><span class="l-en">Understanding How Children Create Together</span></p>
+<div class="journal-sidebar-micro"><span class="l-zh">数学教育 · STEM教育 · 团队创造力</span><span class="l-en">Mathematics Education · STEM · Group Creativity</span></div>
+</aside>
+<div class="journal-main-column">
+<main id="top">
+<section class="hero journal-hero" aria-labelledby="home-slogan"><div class="container hero-grid"><div class="journal-hero-body">
+<p class="hero-kicker">GROUP CREATIVITY · MATHEMATICS EDUCATION · STEM</p>
+<h2 id="home-slogan" class="hero-slogan"><span class="l-zh">读懂儿童如何一起创造</span><span class="l-en">Understanding How Children Create Together</span></h2>
+<div class="journal-interests" aria-label="Research interests">
+<span><span class="l-zh">团队创造力</span><span class="l-en">Group Creativity</span></span>
+<span><span class="l-zh">小学数学教育</span><span class="l-en">Primary Mathematics</span></span>
+<span><span class="l-zh">STEM与跨学科</span><span class="l-en">STEM &amp; Interdisciplinary</span></span>
+<span><span class="l-zh">教育评价</span><span class="l-en">Educational Assessment</span></span>
+</div>
+<div class="hero-introduction"><div class="hero-introduction-title"><span class="l-zh">个人简介</span><span class="l-en">ACADEMIC BIOGRAPHY</span></div><p class="hero-bio"><span class="l-zh">董瑶瑶，南京师范大学教育科学学院师资博士后，北京师范大学教育学博士，都柏林城市大学心理学联合培养博士。现为联合国教科文组织儿童青少年技术与工程教育教席成员，国家教材建设重点研究基地（中小学通用技术）成员，北师大版小学数学教材编写成员兼教师用书分册副主编，第5届国际可能性研究会议本地组织委员会成员，都柏林城市大学可能性研究中心核心成员。曾获2024—2026年全国高被引学者Top 5%。</span><span class="l-en">Yaoyao Dong is a faculty-track postdoctoral fellow at the School of Education Science, Nanjing Normal University. She holds a PhD in Education from Beijing Normal University and undertook joint doctoral training in psychology at Dublin City University. She is a member of the UNESCO Chair on Technology and Engineering Education for Children and Youth and the National Research Institute for Teaching Materials (General Technology for Primary and Secondary Schools); a contributing author of the BNU primary mathematics textbooks and deputy editor of a teacher’s guide; a former local organizing committee member of the 5th International Possibility Studies Conference; and a core member of the Centre for Possibility Studies at Dublin City University. She was selected among CNKI's National Highly Cited Scholars (Top 5%) in 2024, 2025 and 2026.</span></p></div>
+<div class="hero-actions"><a class="action primary" href="#research"><span class="l-zh">探索我的研究</span><span class="l-en">Explore Research</span> ↗</a><a class="action minor" href="#publications"><span class="l-zh">代表性论文</span><span class="l-en">Selected Papers</span> ↗</a></div>
 <blockquote class="hero-quote">
 <p class="l-zh">有人说，生命的尊贵，在人海里。而我想说，数学创造的尊贵，在每个孩子的身上。如果仔细去看每一张面孔，就会注意到每一个有尊严的孩子，用看似稚嫩的话语，生机勃勃地创造着属于他们的数学意义。</p>
 <p class="l-en">Some say the dignity of life is found among the many. I would say that the dignity of mathematical creativity resides in every child. If we look closely at each face, we will notice every child, with their own dignity, using seemingly simple words to create mathematical meanings of their own with vibrant energy.</p>
 <footer><span class="l-zh">——董瑶瑶</span><span class="l-en">— Yaoyao Dong</span></footer>
 </blockquote>
-<div class="hero-introduction"><div class="hero-introduction-title"><span class="l-zh">个人简介</span><span class="l-en">ACADEMIC BIOGRAPHY</span></div><p class="hero-bio"><span class="l-zh">董瑶瑶，南京师范大学教育科学学院师资博士后，北京师范大学教育学博士，都柏林城市大学心理学联合培养博士。现为联合国教科文组织儿童青少年技术与工程教育教席成员，国家教材建设重点研究基地（中小学通用技术）成员，北师大版小学数学教材编写成员兼教师用书分册副主编，第5届国际可能性研究会议本地组织委员会成员，都柏林城市大学可能性研究中心核心成员。曾获2024—2026年全国高被引学者Top 5%。</span><span class="l-en">Yaoyao Dong is a faculty-track postdoctoral fellow at the School of Education Science, Nanjing Normal University. She holds a PhD in Education from Beijing Normal University and undertook joint doctoral training in psychology at Dublin City University. She is a member of the UNESCO Chair on Technology and Engineering Education for Children and Youth and the National Research Institute for Teaching Materials (General Technology for Primary and Secondary Schools); a contributing author of the BNU primary mathematics textbooks and deputy editor of a teacher’s guide; a former local organizing committee member of the 5th International Possibility Studies Conference; and a core member of the Centre for Possibility Studies at Dublin City University. She was selected among CNKI's National Highly Cited Scholars (Top 5%) in 2024, 2025 and 2026.</span></p></div>
-<div class="hero-actions"><a class="action primary" href="#research"><span class="l-zh">探索我的研究</span><span class="l-en">Explore Research</span> ↗</a><a class="action minor" href="#publications"><span class="l-zh">代表性论文</span><span class="l-en">Selected Papers</span> ↗</a></div>
-<div class="hero-email"><span class="l-zh">联系邮箱</span><span class="l-en">Contact</span><a href="mailto:202231630008@mail.bnu.edu.cn">202231630008@mail.bnu.edu.cn</a></div>
-<div class="hero-social"><a href="https://orcid.org/0009-0009-6569-5847" rel="noopener noreferrer" target="_blank">ORCID ↗</a><a href="https://www.researchgate.net/profile/Yaoyao-Dong" rel="noopener noreferrer" target="_blank">ResearchGate ↗</a><a href="https://www.dcu.ie/dcu-centre-possibility-studies/news/2025/dec/interview-visiting-phd-student-and-centre-member-yao" rel="noopener noreferrer" target="_blank">DCU Interview ↗</a></div>
-</div>
-<div class="portrait-frame"><img alt="董瑶瑶的个人学术肖像 | Portrait of Yaoyao Dong" fetchpriority="high" height="2048" loading="eager" src="portrait.webp" width="1512"/><div class="portrait-bottom"><strong>董瑶瑶 · Yaoyao Dong</strong></div></div>
-</div></section>
+</div></div></section>
 <div class="numbers"><div class="container"><div class="numbers-grid"><div class="number"><strong>27</strong><small><span class="l-zh">篇发表或录用成果*</span><span class="l-en">published or accepted works*</span></small></div><div class="number"><strong>15</strong><small><span class="l-zh">篇第一作者成果*</span><span class="l-en">first-author works*</span></small></div><div class="number"><strong>4</strong><small><span class="l-zh">篇人大复印报刊全文转载*</span><span class="l-en">articles reprinted in full*</span></small></div><div class="number"><strong>Top 5%</strong><small><span class="l-zh">中国知网全国高被引学者（2024/2025/2026）</span><span class="l-en">CNKI National Highly Cited Scholar (2024/2025/2026)</span></small></div></div></div></div>
 <section class="section" id="about"><div class="container"><div class="eyebrow">01 / About</div><h2 class="section-title"><span class="l-zh">关于我</span><span class="l-en">About Me</span></h2>
 <div class="about-grid about-restored">
@@ -912,6 +1107,11 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:#9874AF
 </div></section>
 </main>
 <footer class="footer" data-updated="2026-12-25"><div class="container footer-row"><div>© <span id="year">2026</span> Yaoyao Dong · <span class="l-zh">个人学术主页</span><span class="l-en">Academic Homepage</span></div><div>GitHub Pages Ready · <span class="l-zh">中英文双语</span><span class="l-en">Bilingual</span> · <a href="#top"><span class="l-zh">返回顶部</span><span class="l-en">Back to top</span> ↑</a></div></div></footer>
+</div></div>
+<dialog class="journal-portrait-dialog" id="journal-portrait-dialog" aria-label="董瑶瑶个人照片">
+<button type="button" class="journal-portrait-close" aria-label="Close portrait">×</button>
+<img src="portrait.webp" alt="董瑶瑶 · Yaoyao Dong" loading="lazy"/>
+</dialog>
 <script>
 (()=>{
  const doc=document.documentElement,body=document.body,zh=document.getElementById('langZh'),en=document.getElementById('langEn');
@@ -1059,6 +1259,17 @@ update();
  window.addEventListener('resize',onScroll,{passive:true});
  window.addEventListener('load',draw);
  draw();
+})();
+</script>
+
+<script>
+(()=>{
+const button=document.querySelector('.journal-photo-trigger');
+const dlg=document.getElementById('journal-portrait-dialog');
+if(!button||!dlg)return;
+button.addEventListener('click',()=>{if(typeof dlg.showModal==='function')dlg.showModal();});
+dlg.querySelector('.journal-portrait-close')?.addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',(e)=>{if(e.target===dlg)dlg.close();});
 })();
 </script>
 </body>
