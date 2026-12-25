@@ -442,6 +442,20 @@ body{font-size:var(--reading-text);line-height:1.8}
 .hero-introduction .hero-bio{margin:0;color:#e8f0f8;font-size:15px;line-height:1.83;font-weight:450}
 .hero-role{flex-wrap:wrap}.hero-role>span{max-width:100%;line-height:1.5}
 @media(max-width:700px){.hero-introduction{padding:15px 16px}.hero-introduction .hero-bio{font-size:14px;line-height:1.8}}
+
+/* Minimal, hierarchical homepage identity — no nested badge frames */
+.hero-identity{display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin:27px 0 0}
+.hero-current-role{font-size:19px;line-height:1.55;font-weight:750;color:#f6f9fc;letter-spacing:.005em}
+.hero-education{font-size:15px;line-height:1.7;font-weight:450;color:#cadbe8;max-width:790px}
+.hero-dot{display:inline!important;padding:0 5px;color:#e3bd79}
+.hero-advisors{margin:11px 0 0!important;font-size:13px!important;font-weight:500!important;line-height:1.7!important;color:#b8cadb!important}
+.hero-slogan{margin-top:34px!important}
+.hero-introduction{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;margin:27px 0 19px!important}
+.hero-introduction-title{color:#e8c68d!important;font-size:12px!important}
+.hero-introduction .hero-bio{font-size:15px!important;line-height:1.85!important;color:#e2ebf4!important}
+@media(max-width:780px){.hero-current-role{font-size:18px}.hero-education{font-size:14px}.hero-identity{margin-top:22px;gap:8px}.hero-slogan{margin-top:30px!important}}
+@media(max-width:520px){.hero-current-role{font-size:16px}.hero-education{font-size:13px;line-height:1.65}.hero-advisors{font-size:12px!important}.hero-introduction .hero-bio{font-size:14px!important}}
+
 </style>
 <meta content="portrait.webp" property="og:image"/></head>
 <body data-lang="zh"><a class="sr-only" href="#about" id="skip-to-content">Skip to main content / 跳转正文</a>
@@ -455,7 +469,10 @@ body{font-size:var(--reading-text);line-height:1.8}
 <div>
 <div class="hero-kicker">Creativity · Mathematics · Education</div>
 <h1><span class="l-zh">董瑶瑶</span><span class="l-en">Yaoyao Dong</span><span class="roman"><span class="l-zh">Yaoyao Dong</span><span class="l-en">董瑶瑶</span></span></h1>
-<div class="hero-role"><span><span class="l-zh">南京师范大学教育科学学院 · 师资博士后</span><span class="l-en">Faculty-Track Postdoctoral Fellow · School of Education Science, Nanjing Normal University</span></span><span><span class="l-zh">北京师范大学 · 教育学博士</span><span class="l-en">PhD in Education · Beijing Normal University</span></span><span><span class="l-zh">都柏林城市大学 · 心理学联合培养博士</span><span class="l-en">Joint Doctoral Training in Psychology · Dublin City University</span></span></div>
+<div class="hero-identity">
+  <div class="hero-current-role"><span class="l-zh">南京师范大学教育科学学院 · 师资博士后</span><span class="l-en">Faculty-Track Postdoctoral Fellow · Nanjing Normal University</span></div>
+  <div class="hero-education"><span class="l-zh">北京师范大学教育学博士 <span class="hero-dot" aria-hidden="true">·</span> 都柏林城市大学心理学联合培养博士</span><span class="l-en">PhD in Education, Beijing Normal University <span class="hero-dot" aria-hidden="true">·</span> Joint Doctoral Training in Psychology, Dublin City University</span></div>
+</div>
 <p class="hero-advisors"><span class="l-zh">博士生导师：刘坚教授 · 外方导师：Vlad Glăveanu 教授</span><span class="l-en">Doctoral Supervisor: Professor Jian Liu · Host Supervisor: Professor Vlad Glăveanu</span></p>
 <p class="hero-slogan"><span class="l-zh">读懂儿童如何一起创造</span><span class="l-en">Understanding How Children Create Together</span></p>
 <blockquote class="hero-quote">
