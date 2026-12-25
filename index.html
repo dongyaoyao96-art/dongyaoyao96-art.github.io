@@ -888,9 +888,21 @@ a:hover{color:#4b2e6b}
 @media(max-width:380px){
   .journal-sidebar-links a[href^="mailto:"]{font-size:10px;letter-spacing:-.04em}
 }
+
+/* Academic ambient constellation — non-interactive, canvas behind readable content */
+.academic-network-canvas{
+  position:fixed;inset:0;width:100%;height:100%;
+  display:block;pointer-events:none!important;user-select:none;
+  z-index:0;opacity:.88;contain:strict;
+}
+.journal-layout{position:relative;z-index:1;background:transparent}
+.header{z-index:60}
+@media (hover:none),(pointer:coarse){.academic-network-canvas{display:none}}
+@media (prefers-reduced-motion:reduce){.academic-network-canvas{display:none}}
+
 </style>
 <meta content="portrait.webp" property="og:image"/></head>
-<body data-lang="zh"><a class="sr-only" href="#about" id="skip-to-content">Skip to main content / 跳转正文</a>
+<body data-lang="zh"><canvas id="academic-network-canvas" class="academic-network-canvas" aria-hidden="true"></canvas><a class="sr-only" href="#about" id="skip-to-content">Skip to main content / 跳转正文</a>
 <header class="header"><div class="container header-row">
 <a aria-label="Dong Yaoyao home" class="brand" href="#top"><span class="brand-mark">DY</span><span><span class="l-zh">董瑶瑶</span><span class="l-en">Yaoyao Dong</span><small>ACADEMIC HOMEPAGE</small></span></a>
 <nav aria-label="Main navigation" class="nav"><a href="#about"><span class="l-zh">关于</span><span class="l-en">About</span></a><a href="#research"><span class="l-zh">研究</span><span class="l-en">Research</span></a><a href="#publications"><span class="l-zh">成果</span><span class="l-en">Publications</span></a><a href="#projects"><span class="l-zh">课题</span><span class="l-en">Projects</span></a><a href="#books"><span class="l-zh">教材</span><span class="l-en">Books</span></a><a href="#partners"><span class="l-zh">合作</span><span class="l-en">Partners</span></a><a href="#talks"><span class="l-zh">学术交流</span><span class="l-en">Conferences</span></a><a href="#contact"><span class="l-zh">联系</span><span class="l-en">Contact</span></a></nav>
@@ -1297,6 +1309,123 @@ if(!button||!dlg)return;
 button.addEventListener('click',()=>{if(typeof dlg.showModal==='function')dlg.showModal();});
 dlg.querySelector('.journal-portrait-close')?.addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',(e)=>{if(e.target===dlg)dlg.close();});
+})();
+</script>
+
+<script>
+/* Mouse-reactive academic constellation: a lightweight, original Canvas effect.
+   Nodes drift quietly and respond to the pointer; all drawing is noninteractive. */
+(()=>{
+ 'use strict';
+ const canvas=document.getElementById('academic-network-canvas');
+ const ctx=canvas?.getContext?.('2d',{alpha:true});
+ if(!ctx)return;
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const coarse=window.matchMedia('(pointer: coarse)');
+ const color=[102,75,134];   // muted academic violet
+ const TAU=Math.PI*2;
+ let width=0,height=0,dpr=1,points=[],frame=0,lastFrame=0,visible=!document.hidden;
+ let time=0,enabled=false;
+ const pointer={x:0,y:0,active:false,fade:0};
+ const hash=(v)=>{const x=Math.sin(v*127.1+48.37)*43758.5453;return x-Math.floor(x);};
+ const lerp=(a,b,t)=>a+(b-a)*t;
+ const ink=(a)=>'rgba('+color[0]+','+color[1]+','+color[2]+','+a+')';
+ function init(){
+  const w=document.documentElement.clientWidth,h=window.innerHeight;
+  const next=w>720&&!reduce.matches&&!coarse.matches;
+  enabled=next;
+  canvas.style.display=next?'block':'none';
+  if(!next){if(frame){cancelAnimationFrame(frame);frame=0;}return;}
+  const newDpr=Math.min(1.6,window.devicePixelRatio||1);
+  if(w===width&&h===height&&newDpr===dpr&&points.length){wake();return;}
+  width=w;height=h;dpr=newDpr;
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const total=Math.max(32,Math.min(66,Math.round(width*height/22500)));
+  points=Array.from({length:total},(_,i)=>{
+    const x=hash(7+i*3.21)*width,y=hash(13+i*5.71)*height;
+    return {x,y,px:x,py:y,seed:hash(i*2.1+29)*TAU,
+      r:.9+hash(i*3.17+4)*1.8,vx:0,vy:0};
+  });
+  time=0;lastFrame=0;wake();
+ }
+ function wake(){if(enabled&&visible&&!frame)frame=requestAnimationFrame(tick);}
+ function tick(now){
+  frame=0;
+  if(!enabled||!visible)return;
+  // Approximately 30 frames per second; skip redraws when tabs are not visible.
+  if(lastFrame&&now-lastFrame<31){wake();return;}
+  const dt=Math.min(.07,lastFrame?(now-lastFrame)/1000:0.03);
+  lastFrame=now;time+=dt;
+  ctx.clearRect(0,0,width,height);
+  pointer.fade=lerp(pointer.fade,pointer.active?1:0,Math.min(1,dt*5));
+  const maxDist=205;
+  const reaction=205;
+  // Motion settles rather than darting: particles return to a slow drifting orbit.
+  for(const p of points){
+    const hx=p.x+Math.sin(time*.31+p.seed)*11;
+    const hy=p.y+Math.cos(time*.27+p.seed)*9;
+    let tx=hx,ty=hy;
+    if(pointer.fade>.004){
+      const dx=pointer.x-hx,dy=pointer.y-hy,d=Math.hypot(dx,dy);
+      const k=Math.max(0,1-d/reaction);
+      tx+=dx*k*.26*pointer.fade;
+      ty+=dy*k*.26*pointer.fade;
+    }
+    const smoothing=1-Math.exp(-4.2*dt);
+    p.px=lerp(p.px,tx,smoothing);
+    p.py=lerp(p.py,ty,smoothing);
+  }
+  // Lines are light enough to remain behind long-form academic text.
+  ctx.lineWidth=.85;
+  for(let i=0;i<points.length;i++){
+    const a=points[i];
+    for(let j=0;j<i;j++){
+      const b=points[j],dx=a.px-b.px,dy=a.py-b.py;
+      if(Math.abs(dx)>maxDist||Math.abs(dy)>maxDist)continue;
+      const distance=Math.hypot(dx,dy);
+      if(distance>maxDist)continue;
+      let alpha=.19*Math.pow(1-distance/maxDist,1.35);
+      if(pointer.fade>.01){
+        const near=Math.max(0,1-Math.hypot((a.px+b.px)/2-pointer.x,(a.py+b.py)/2-pointer.y)/240);
+        alpha+=.15*near*pointer.fade;
+      }
+      ctx.strokeStyle=ink(alpha);
+      ctx.beginPath();ctx.moveTo(a.px,a.py);ctx.lineTo(b.px,b.py);ctx.stroke();
+    }
+  }
+  for(const p of points){
+    const near=Math.max(0,1-Math.hypot(p.px-pointer.x,p.py-pointer.y)/210)*pointer.fade;
+    ctx.fillStyle=ink(.19+.22*near);
+    ctx.beginPath();ctx.arc(p.px,p.py,p.r+near*.8,0,TAU);ctx.fill();
+    if(near>.25){
+      ctx.strokeStyle=ink(.13*near);
+      ctx.beginPath();ctx.moveTo(p.px,p.py);
+      ctx.lineTo(pointer.x,pointer.y);ctx.stroke();
+    }
+  }
+  if(pointer.fade>.08){
+    // A restrained focus halo, not a cursor replacement.
+    const halo=ctx.createRadialGradient(pointer.x,pointer.y,3,pointer.x,pointer.y,105);
+    halo.addColorStop(0,ink(.065*pointer.fade));
+    halo.addColorStop(1,ink(0));
+    ctx.fillStyle=halo;ctx.beginPath();ctx.arc(pointer.x,pointer.y,105,0,TAU);ctx.fill();
+  }
+  wake();
+ }
+ window.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch')return;
+  pointer.x=e.clientX;pointer.y=e.clientY;pointer.active=true;
+ },{passive:true});
+ document.addEventListener('pointerleave',()=>{pointer.active=false;},{passive:true});
+ window.addEventListener('blur',()=>{pointer.active=false;},{passive:true});
+ document.addEventListener('visibilitychange',()=>{
+  visible=!document.hidden;if(visible){lastFrame=0;wake();}
+ });
+ window.addEventListener('resize',init,{passive:true});
+ reduce.addEventListener?.('change',init);
+ coarse.addEventListener?.('change',init);
+ init();
 })();
 </script>
 </body>
