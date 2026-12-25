@@ -945,47 +945,61 @@ a:hover{color:#4b2e6b}
 }
 
 
-/* Timeline dates should remain intact, with column proportions set by available space. */
-.journal-main-column .academic-timeline{container:academic-journey / inline-size}
+/* Compact academic timeline: date beside institution, without broken dates or oversized gaps */
+.journal-main-column .academic-timeline{
+  container:academic-journey / inline-size;
+  padding:18px 20px;
+}
+.journal-main-column .academic-timeline>h3{
+  font-size:19px;
+  margin:0 0 10px;
+}
 .journal-main-column .academic-timeline .academic-step{
-  grid-template-columns:155px minmax(0,1fr);
-  column-gap:17px;
+  grid-template-columns:max-content minmax(0,1fr);
   align-items:start;
+  column-gap:15px;
+  padding:13px 0;
+}
+.journal-main-column .academic-timeline .academic-step:first-of-type{
+  padding-top:5px;
 }
 .journal-main-column .academic-timeline .academic-step>.when{
   display:block;
   width:max-content;
-  max-width:100%;
   white-space:nowrap!important;
   word-break:keep-all;
   overflow-wrap:normal;
+  font-size:12px;
+  line-height:1.65;
+  font-weight:750;
   font-variant-numeric:tabular-nums;
-  font-size:13px;
-  line-height:1.7;
+  padding-top:1px;
 }
 .journal-main-column .academic-timeline .academic-step>div{min-width:0}
-.journal-main-column .academic-timeline .academic-step strong,
-.journal-main-column .academic-timeline .academic-degree{
+.journal-main-column .academic-timeline .academic-step strong{
+  font-size:14px;
+  line-height:1.55;
   overflow-wrap:normal;
-  word-break:normal;
 }
-/* On a narrow timeline card, move the date above the institution rather than split it. */
-@container academic-journey (max-width:550px){
+.journal-main-column .academic-timeline .academic-degree{
+  font-size:13px;
+  line-height:1.5;
+  margin:3px 0;
+}
+.journal-main-column .about-restored .academic-step p{
+  font-size:12px;
+  line-height:1.7;
+  margin:4px 0 0;
+}
+@container academic-journey (max-width:355px){
   .journal-main-column .academic-timeline .academic-step{
     grid-template-columns:minmax(0,1fr);
-    gap:6px;
-    padding:17px 0;
+    gap:2px;
+    padding:12px 0;
   }
-  .journal-main-column .academic-timeline .academic-step>.when{
-    width:auto;
-    font-size:13px;
-    line-height:1.5;
-  }
-  .journal-main-column .academic-timeline .academic-step>div{width:100%}
-  .journal-main-column .academic-timeline .academic-step strong{line-height:1.55}
-}
-@media(max-width:540px){
-  .journal-main-column .academic-timeline .academic-step>.when{font-size:12px}
+  .journal-main-column .academic-timeline .academic-step>.when{font-size:12px;line-height:1.45}
+  .journal-main-column .academic-timeline .academic-step strong{font-size:14px}
+  .journal-main-column .academic-timeline .academic-degree{margin:2px 0}
 }
 </style>
 <meta content="portrait.webp" property="og:image"/></head>
